@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getAssignableRoleOptions } from '../../utils/roleUtils.js';
+import { getAssignableRoleOptions, isCeoOrAdmin } from '../../utils/roleUtils.js';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { employeeService } from '../../services/employeeService.js';
 import { designationService } from '../../services/designationService.js';
@@ -1179,7 +1179,7 @@ export const EmployeeListPage = () => {
               {row.user?.roleName && (
                 <span className="text-[10px] font-semibold text-brand-700 bg-brand-50 px-1.5 py-0.5 rounded border border-brand-100 flex items-center gap-1">
                   <KeyRound className="w-2.5 h-2.5" />
-                  {row.user.roleName === 'Admin' ? 'CEO' : row.user.roleName}
+                  {isCeoOrAdmin(row) ? 'CEO' : row.user.roleName}
                 </span>
               )}
             </div>
@@ -1224,49 +1224,68 @@ export const EmployeeListPage = () => {
     {
       header: 'Employment',
       accessor: 'employmentType',
-      render: (row) => (
-        <div>
-          <div className="text-xs font-medium text-slate-700">{row.employmentType}</div>
-          <div className="text-[11px] text-brand-700 flex items-center gap-1 mt-0.5 font-medium">
-            <Clock className="w-3 h-3 text-brand-500" />
-            {row.shiftTiming || '11:00 AM - 07:00 PM'}
+      render: (row) => {
+        if (isCeoOrAdmin(row)) {
+          return (
+            <div>
+              <div className="text-xs font-semibold text-slate-700">Executive</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Leadership</div>
+            </div>
+          );
+        }
+        return (
+          <div>
+            <div className="text-xs font-medium text-slate-700">{row.employmentType}</div>
+            <div className="text-[11px] text-brand-700 flex items-center gap-1 mt-0.5 font-medium">
+              <Clock className="w-3 h-3 text-brand-500" />
+              {row.shiftTiming || '11:00 AM - 07:00 PM'}
+            </div>
+            <div className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+              <Calendar className="w-3 h-3" />
+              Joined {row.dateOfJoining || '—'}
+            </div>
           </div>
-          <div className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
-            <Calendar className="w-3 h-3" />
-            Joined {row.dateOfJoining || '—'}
-          </div>
-        </div>
-      ),
+        );
+      },
     },
     {
       header: 'Status & Probation',
       accessor: 'status',
-      render: (row) => (
-        <div className="space-y-1">
-          <Badge>{row.status}</Badge>
-          {row.probationStatus && (
-            <div>
-              <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                row.probationStatus === 'CONFIRMED'
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : row.probationStatus === 'NOT_ELIGIBLE'
-                  ? 'bg-slate-100 text-slate-700 border border-slate-300'
-                  : row.probationStatus === 'EXTENDED'
-                  ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                  : row.probationStatus === 'REJECTED'
-                  ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                  : 'bg-amber-50 text-amber-700 border border-amber-200'
-              }`}>
-                {row.probationStatus === 'IN_PROBATION'
-                  ? '6M Probation'
-                  : row.probationStatus === 'NOT_ELIGIBLE'
-                  ? 'Not Eligible'
-                  : row.probationStatus}
-              </span>
-            </div>
-          )}
-        </div>
-      ),
+      render: (row) => {
+        if (isCeoOrAdmin(row)) {
+          return (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              CEO
+            </span>
+          );
+        }
+        return (
+          <div className="space-y-1">
+            <Badge>{row.status}</Badge>
+            {row.probationStatus && (
+              <div>
+                <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                  row.probationStatus === 'CONFIRMED'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : row.probationStatus === 'NOT_ELIGIBLE'
+                    ? 'bg-slate-100 text-slate-700 border border-slate-300'
+                    : row.probationStatus === 'EXTENDED'
+                    ? 'bg-purple-50 text-purple-700 border border-purple-200'
+                    : row.probationStatus === 'REJECTED'
+                    ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                }`}>
+                  {row.probationStatus === 'IN_PROBATION'
+                    ? '6M Probation'
+                    : row.probationStatus === 'NOT_ELIGIBLE'
+                    ? 'Not Eligible'
+                    : row.probationStatus}
+                </span>
+              </div>
+            )}
+          </div>
+        );
+      },
     },
     {
       header: 'Actions',
