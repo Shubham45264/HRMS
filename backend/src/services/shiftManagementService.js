@@ -563,6 +563,7 @@ export const shiftManagementService = {
       const defaultShort = this.getShortShiftLabel(defaultTiming);
       const empLeaves = leavesByEmp.get(emp.id) || [];
 
+      
       // Determine joining date for this employee
       let empJoiningDate = emp.dateOfJoining
         ? (emp.dateOfJoining instanceof Date ? emp.dateOfJoining.toISOString().split('T')[0] : String(emp.dateOfJoining).slice(0, 10))
