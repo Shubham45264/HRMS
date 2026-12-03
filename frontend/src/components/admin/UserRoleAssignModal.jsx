@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getAssignableRoleOptions } from '../../utils/roleUtils.js';
 import {
   KeyRound,
   ShieldCheck,
@@ -70,10 +71,7 @@ export const UserRoleAssignModal = ({ isOpen, onClose, onSuccess, targetUser, ro
     ? `${targetUser.firstName || ''} ${targetUser.lastName || ''}`.trim() || targetUser.email
     : 'User';
 
-  const roleOptions = roles.map((r) => ({
-    value: r.id,
-    label: `${r.name} (${r.permissionsCount || r.permissions?.length || 0} permissions)`,
-  }));
+  const roleOptions = getAssignableRoleOptions(roles);
 
   return (
     <Modal

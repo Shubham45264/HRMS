@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { getAssignableRoleOptions } from '../../utils/roleUtils.js';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { employeeService } from '../../services/employeeService.js';
 import { designationService } from '../../services/designationService.js';
@@ -1591,12 +1592,11 @@ export const EmployeeListPage = () => {
                 onChange={(e) => setFormData({ ...formData, roleId: e.target.value })}
                 options={
                   metadata.roles?.length
-                    ? metadata.roles.map((r) => ({ value: r.id, label: r.name }))
+                    ? getAssignableRoleOptions(metadata.roles)
                     : [
                         { value: 'role-employee', label: 'Employee' },
-                        { value: 'role-manager', label: 'Manager' },
                         { value: 'role-hr', label: 'HR' },
-                        { value: 'role-admin', label: 'Admin' },
+                        { value: 'role-manager', label: 'Manager' },
                       ]
                 }
                 helperText="Determines permissions when logging into the HRMS portal"

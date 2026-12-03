@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getAssignableRoleOptions } from '../../utils/roleUtils.js';
 import { UserPlus, Lock, Mail, Building2, ShieldCheck } from 'lucide-react';
 import { Modal } from '../common/Modal.jsx';
 import { Button } from '../common/Button.jsx';
@@ -119,7 +120,7 @@ export const UserCreateAdminModal = ({ isOpen, onClose, onSuccess, roles = [], o
             label="System Role"
             value={formData.roleId}
             onChange={(e) => handleChange('roleId', e.target.value)}
-            options={roles.map((r) => ({ value: r.id, label: r.name }))}
+            options={getAssignableRoleOptions(roles)}
             required
           />
 

@@ -150,3 +150,26 @@ export const isLdDepartmentUser = (userOrEmp) => {
     deptId === 'dept-ld'
   );
 };
+
+/**
+ * Filter and normalize assignable role options to Employee, HR, and Manager only.
+ * Deduplicates case variants (e.g. 'Employee' and 'EMPLOYEE').
+ */
+export const getAssignableRoleOptions = (roles = []) => {
+  const allowedOrder = ['employee', 'hr', 'manager'];
+  const labelMap = { employee: 'Employee', hr: 'HR', manager: 'Manager' };
+  const picked = new Map();
+
+  (roles || []).forEach((r) => {
+    const key = (r?.name || '').toLowerCase().trim();
+    if (!allowedOrder.includes(key)) return;
+    // Prefer canonical 'role-employee' over 'role-employee-upper' if both exist
+    if (!picked.has(key) || r.id === `role-${key}`) {
+      picked.set(key, { value: r.id, label: labelMap[key] });
+    }
+  });
+
+  return allowedOrder
+    .filter((k) => picked.has(k))
+    .map((k) => picked.get(k));
+};

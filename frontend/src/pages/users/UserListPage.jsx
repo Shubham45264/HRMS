@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
+import { getAssignableRoleOptions } from '../../utils/roleUtils.js';
 import { Link } from 'react-router-dom';
 import { userService } from '../../services/userService.js';
 import { orgService } from '../../services/orgService.js';
@@ -485,7 +486,7 @@ export const UserListPage = () => {
               label="Assigned Role"
               value={formData.roleId}
               onChange={(e) => setFormData({ ...formData, roleId: e.target.value })}
-              options={roles.map((r) => ({ value: r.id, label: `${r.name}` }))}
+              options={getAssignableRoleOptions(roles)}
               error={formErrors.roleId}
               required
             />
