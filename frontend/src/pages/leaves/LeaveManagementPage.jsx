@@ -69,7 +69,7 @@ export const LeaveManagementPage = () => {
   const canManageTypes = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
   const canEditOrDelete = isHrOrAdmin || canViewTeam;
 
-  // Active Tab: 'my' | 'team' | 'balances' | 'holidays' (first show 'my' by default to everyone)
+  // Active Tab: 'my' | 'team' | 'balances' | 'holidays' (CEO/Admin defaults to 'team')
   const tabParam = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(
     tabParam === 'holidays' && isAdminOrCeo
@@ -77,6 +77,8 @@ export const LeaveManagementPage = () => {
       : tabParam === 'balances' && isHrOrAdmin
       ? 'balances'
       : (tabParam === 'team' || tabParam === 'approvals') && canViewTeam
+      ? 'team'
+      : isAdminOrCeo
       ? 'team'
       : 'my'
   );
@@ -859,7 +861,7 @@ export const LeaveManagementPage = () => {
             </Button>
           )}
 
-          {canApply && (
+          {!isAdminOrCeo && canApply && (
             <Button
               variant={isHrOrAdmin ? 'secondary' : 'primary'}
               size="md"
@@ -877,21 +879,23 @@ export const LeaveManagementPage = () => {
         </div>
       </div>
 
-      {/* Navigation Tabs (Shows 'My Leaves' first to everyone, then 'Team Leaves', 'Employee Leave Balances', and 'Holidays') */}
+      {/* Navigation Tabs */}
       <div className="border-b border-slate-200">
         <nav className="-mb-px flex space-x-6">
-          <button
-            type="button"
-            onClick={() => handleTabChange('my')}
-            className={`pb-4 px-1 border-b-2 font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer ${
-              activeTab === 'my'
-                ? 'border-brand-500 text-brand-600 font-bold'
-                : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
-            }`}
-          >
-            <UserCheck className="w-4 h-4" />
-            <span>My Leaves</span>
-          </button>
+          {!isAdminOrCeo && (
+            <button
+              type="button"
+              onClick={() => handleTabChange('my')}
+              className={`pb-4 px-1 border-b-2 font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer ${
+                activeTab === 'my'
+                  ? 'border-brand-500 text-brand-600 font-bold'
+                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+              }`}
+            >
+              <UserCheck className="w-4 h-4" />
+              <span>My Leaves</span>
+            </button>
+          )}
 
           {canViewTeam && (
             <button

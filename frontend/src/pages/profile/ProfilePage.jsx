@@ -675,10 +675,39 @@ export const ProfilePage = () => {
         </div>
       </div>
 
-      {/* Grid: Personal Details & Contact Details */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Personal & Family Information */}
+      {/* Grid: Personal Details & Contact Details (Hidden for CEO/Admin viewing own executive account) */}
+      {isAdmin && !isViewingOther ? (
         <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-brand-600" />
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                Executive Account Overview
+              </h3>
+            </div>
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700 bg-brand-50 dark:bg-brand-950/50 dark:text-brand-300 px-2.5 py-0.5 rounded border border-brand-200 dark:border-brand-800">
+              Full Organization Access
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-1">
+              <span className="text-slate-400 block">Official Email</span>
+              <span className="font-mono font-semibold text-slate-900 dark:text-white text-sm">{profile?.email || user?.email}</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-1">
+              <span className="text-slate-400 block">Role &amp; Authority</span>
+              <span className="font-semibold text-slate-900 dark:text-white text-sm">CEO / SuperAdmin</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-1">
+              <span className="text-slate-400 block">Access Scope</span>
+              <span className="font-semibold text-emerald-600 dark:text-emerald-400 text-sm">All Modules &amp; Approvals</span>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Personal & Family Information */}
+          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b borde                                                                                r-slate-100 dark:border-slate-800 pb-3">
             <div className="flex items-center gap-2">
               <Heart className="w-4 h-4 text-brand-600" />
@@ -803,6 +832,7 @@ export const ProfilePage = () => {
           </div>
         </div>
       </div>
+      )}
 
       {/* Verified Banking Details (Protected) - Hidden for Admin */}
       {!isAdmin && (
