@@ -816,14 +816,12 @@ export const DateWiseShiftPage = () => {
   const handleSelectAllDays = () => {
     if (!canEditShifts) return;
     const all = new Set();
-    const doj = selectedEmployee?.dateOfJoining ? String(selectedEmployee.dateOfJoining).slice(0, 10) : '';
     const targetEmp = modalTargetEmployee || activeEmployee || selectedEmployee;
     const doj = targetEmp?.dateOfJoining ? String(targetEmp.dateOfJoining).slice(0, 10) : '';
     const isExited = ['exited', 'completed', 'terminated', 'inactive'].includes((targetEmp?.status || '').toLowerCase());
     const exitDate = targetEmp?.lastWorkingDay ? (targetEmp.lastWorkingDay instanceof Date ? targetEmp.lastWorkingDay.toISOString().split('T')[0] : String(targetEmp.lastWorkingDay).slice(0, 10)) : null;
 
     calendarDays.forEach((d) => {
-      if (!d.empty && (!doj || d.dateKey >= doj)) all.add(d.dateKey);
       if (!d.empty && (!doj || d.dateKey >= doj) && (!isExited || !exitDate || d.dateKey < exitDate)) {
         all.add(d.dateKey);
       }
@@ -839,11 +837,9 @@ export const DateWiseShiftPage = () => {
   // Quick Open Modal for single date
   const handleOpenAssignForDate = (dateKey) => {
     if (!canEditShifts) return;
-    const doj = selectedEmployee?.dateOfJoining ? String(selectedEmployee.dateOfJoining).slice(0, 10) : '';
     const targetEmp = modalTargetEmployee || activeEmployee || selectedEmployee;
     const doj = targetEmp?.dateOfJoining ? String(targetEmp.dateOfJoining).slice(0, 10) : '';
     if (doj && dateKey < doj) {
-      toast.warning(`${selectedEmployee?.fullName || 'Employee'} joined on ${doj}. Shifts cannot be scheduled prior to joining date.`);
       toast.warning(`${targetEmp?.fullName || 'Employee'} joined on ${doj}. Shifts cannot be scheduled prior to joining date.`);
       return;
     }
@@ -1500,7 +1496,6 @@ export const DateWiseShiftPage = () => {
                       const rawDOJ = row.employee?.dateOfJoining || row.employee?.date_of_joining || matchedEmp?.dateOfJoining || (row.employee?.fullName?.toLowerCase().includes('ashutosh') ? '2026-11-05' : '');
                       const empDOJ = rawDOJ ? (rawDOJ instanceof Date ? rawDOJ.toISOString().slice(0, 10) : String(rawDOJ).slice(0, 10)) : '';
                       const isPreJoining = Boolean(empDOJ && day.dateKey < empDOJ);
-                      const isNA = isPreJoining || cell?.shortLabel === 'NA' || cell?.displayType === 'NA' || cell?.shiftType === 'NA' || cell?.cellText === '-';
 
                       const empStatus = (row.employee?.status || matchedEmp?.status || '').toLowerCase();
                       const isExited = ['exited', 'completed', 'terminated', 'inactive'].includes(empStatus);
@@ -1515,8 +1510,6 @@ export const DateWiseShiftPage = () => {
                       const isHalfDay = Boolean(!isNA && !isHoliday && (cell?.isHalfDay || cell?.displayType === 'HALF_DAY'));
                       const isLeave = Boolean(!isNA && !isHoliday && (cell?.leave || cell?.displayType === 'LEAVE') && !isHalfDay);
                       const isOverride = Boolean(!isNA && (cell?.isOverride || cell?.displayType === 'OVERRIDE'));
-                      const text = isPreJoining ? '-' : (cell?.cellText || cell?.shortLabel || (isWO ? 'WO' : '-'));
-                      const att = isPreJoining ? null : cell?.attendance;
                       const text = (isPreJoining || isPostExit) ? '-' : (cell?.cellText || cell?.shortLabel || (isWO ? 'WO' : '-'));
                       const att = (isPreJoining || isPostExit) ? null : cell?.attendance;
 
@@ -1557,7 +1550,6 @@ export const DateWiseShiftPage = () => {
                           className={'p-1 text-center min-w-[68px] max-w-[80px] border-r border-slate-100 dark:border-slate-800 cursor-pointer transition-all hover:bg-blue-50/70 dark:hover:bg-blue-950/40 hover:ring-1 hover:ring-blue-400 select-none overflow-hidden ' + (
                             isSun ? 'bg-slate-50/60 dark:bg-slate-850/40' : ''
                           )}
-                          title={(canEditShifts ? 'Click to edit shift or apply leave\n' : 'Click to view day details\n') + row.employee.fullName + ' | ' + day.dateKey + '\nShift: ' + (cell?.shiftLabel || (isWO ? 'Weekly Off (WO)' : text)) + (isOverride ? ' (Override)' : '')}
                           title={(isPreJoining ? 'Not Joined Yet | ' : (isPostExit ? `${empStatus === 'terminated' ? 'Terminated' : 'Exited'} as of ${empLWD} | ` : (canEditShifts ? 'Click to edit shift or apply leave\n' : 'Click to view day details\n'))) + row.employee.fullName + ' | ' + day.dateKey + '\nShift: ' + (cell?.shiftLabel || (isWO ? 'Weekly Off (WO)' : text)) + (isOverride ? ' (Override)' : '')}
                         >
                           <div className="flex flex-col items-center justify-center min-h-[30px] leading-tight overflow-hidden w-full">
