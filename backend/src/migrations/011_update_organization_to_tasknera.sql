@@ -15,7 +15,12 @@ UPDATE users SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
 UPDATE employees SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
 UPDATE departments SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
 UPDATE designations SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
-UPDATE onboarding_candidates SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'onboarding_candidates') THEN
+    UPDATE onboarding_candidates SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
+  END IF;
+END $$;
 UPDATE attendance_records SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
 UPDATE holidays SET org_id = 'org-1' WHERE org_id IN ('org-2', 'org-3');
 

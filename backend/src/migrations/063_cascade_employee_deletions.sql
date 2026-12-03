@@ -105,14 +105,21 @@ ALTER TABLE fnf_settlements
   DROP CONSTRAINT IF EXISTS fnf_settlements_employee_id_fkey,
   ADD CONSTRAINT fnf_settlements_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE;
 
-ALTER TABLE internship_exit_requests 
-  DROP CONSTRAINT IF EXISTS internship_exit_requests_intern_id_fkey,
-  ADD CONSTRAINT internship_exit_requests_intern_id_fkey FOREIGN KEY (intern_id) REFERENCES employees(id) ON DELETE CASCADE;
-
-ALTER TABLE employee_offboardings 
-  DROP CONSTRAINT IF EXISTS employee_offboardings_employee_id_fkey,
-  ADD CONSTRAINT employee_offboardings_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE;
-
-ALTER TABLE access_deprovisioning_audits 
-  DROP CONSTRAINT IF EXISTS access_deprovisioning_audits_employee_id_fkey,
-  ADD CONSTRAINT access_deprovisioning_audits_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'internship_exit_requests') THEN
+    ALTER TABLE internship_exit_requests 
+      DROP CONSTRAINT IF EXISTS internship_exit_requests_intern_id_fkey,
+      ADD CONSTRAINT internship_exit_requests_intern_id_fkey FOREIGN KEY (intern_id) REFERENCES employees(id) ON DELETE CASCADE;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'employee_offboardings') THEN
+    ALTER TABLE employee_offboardings 
+      DROP CONSTRAINT IF EXISTS employee_offboardings_employee_id_fkey,
+      ADD CONSTRAINT employee_offboardings_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'access_deprovisioning_audits') THEN
+    ALTER TABLE access_deprovisioning_audits 
+      DROP CONSTRAINT IF EXISTS access_deprovisioning_audits_employee_id_fkey,
+      ADD CONSTRAINT access_deprovisioning_audits_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE;
+  END IF;
+END $$;
