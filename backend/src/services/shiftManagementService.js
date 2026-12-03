@@ -140,9 +140,6 @@ export const shiftManagementService = {
           e.status,
           TO_CHAR(e.date_of_joining, 'YYYY-MM-DD') AS "dateOfJoining",
           COALESCE(
-            (SELECT ec.last_working_day FROM exit_checklists ec WHERE ec.employee_id = e.id ORDER BY ec.created_at DESC LIMIT 1),
-            (SELECT ec.resignation_date FROM exit_checklists ec WHERE ec.employee_id = e.id ORDER BY ec.created_at DESC LIMIT 1),
-            e.internship_end_date
             (SELECT eo.completed_date::text FROM employee_offboardings eo WHERE eo.employee_id = e.id AND eo.completed_date IS NOT NULL ORDER BY eo.created_at DESC LIMIT 1),
             (SELECT er.approved_last_working_day::text FROM exit_requests er WHERE er.employee_id = e.id AND er.approved_last_working_day IS NOT NULL ORDER BY er.created_at DESC LIMIT 1),
             (SELECT er.requested_last_working_day::text FROM exit_requests er WHERE er.employee_id = e.id AND er.requested_last_working_day IS NOT NULL ORDER BY er.created_at DESC LIMIT 1),
