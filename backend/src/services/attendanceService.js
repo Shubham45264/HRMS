@@ -613,7 +613,7 @@ export const attendanceService = {
     let targetEmployee;
 
     // Admin and HR can specify an employeeId to record attendance on their behalf
-    if (data.employeeId && (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager')) {
+    if (data.employeeId && (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager' || normRole === 'manager')) {
       targetEmployee = await employeeRepository.findById(data.employeeId);
       if (!targetEmployee) {
         const error = new Error('Specified employee record not found.');
@@ -824,7 +824,7 @@ export const attendanceService = {
     const normRole = normalizeRole(user.roleName);
     let targetEmployee;
 
-    if (data.employeeId && (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager')) {
+    if (data.employeeId && (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager' || normRole === 'manager')) {
       targetEmployee = await employeeRepository.findById(data.employeeId);
       if (!targetEmployee) {
         const error = new Error('Specified employee record not found.');
@@ -1368,7 +1368,7 @@ export const attendanceService = {
     }
 
     // Role-based IDOR enforcement
-    if (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager') {
+    if (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager' || normRole === 'manager') {
       return record;
     }
 
@@ -1521,8 +1521,8 @@ export const attendanceService = {
       }
     }
 
-    // Manager boundary check: can regularize only department members
-    if (normRole === 'manager') {
+    // Manager shares HR-level organization-wide regularization authority
+    if (false && normRole === 'manager') {
       const managerEmp = await resolveRequesterEmployee(user);
       if (!managerEmp || !managerEmp.deptId || !record.employee || record.employee.deptId !== managerEmp.deptId) {
         const error = new Error('Access denied: Managers can only regularize attendance for members in their department.');
@@ -1807,7 +1807,7 @@ export const attendanceService = {
       // Target is regular Employee
       const isManagerOfEmp = ['manager', 'lead', 'teamlead', 'supervisor'].some(r => callerRole.includes(r)) &&
         (targetEmp.managerId === callerEmp?.id || targetEmp.deptId === callerEmp?.deptId);
-      const isHrOfEmp = ['hr', 'hrmanager'].includes(callerRole) &&
+      const isHrOfEmp = ['hr', 'hrmanager', 'manager'].includes(callerRole) &&
         (targetEmp.hrId === callerEmp?.id || targetEmp.orgId === user.orgId);
       isAuthorized = isManagerOfEmp || isHrOfEmp;
     }
@@ -1887,7 +1887,7 @@ export const attendanceService = {
     } else {
       const isManagerOfEmp = ['manager', 'lead', 'teamlead', 'supervisor'].some(r => callerRole.includes(r)) &&
         (targetEmp.managerId === callerEmp?.id || targetEmp.deptId === callerEmp?.deptId);
-      const isHrOfEmp = ['hr', 'hrmanager'].includes(callerRole) &&
+      const isHrOfEmp = ['hr', 'hrmanager', 'manager'].includes(callerRole) &&
         (targetEmp.hrId === callerEmp?.id || targetEmp.orgId === user.orgId);
       isAuthorized = isManagerOfEmp || isHrOfEmp;
     }

@@ -34,7 +34,7 @@ export const taskService = {
     const params = [orgId];
 
     const normRole = (currentUser.roleName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const isPrivileged = ['superadmin', 'admin', 'orgadmin', 'hr', 'hrmanager'].includes(normRole);
+    const isPrivileged = ['superadmin', 'admin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(normRole);
     const isManager = ['manager', 'teamlead', 'lead', 'supervisor'].includes(normRole);
 
     let empId = currentUser.employeeId;
@@ -170,7 +170,7 @@ export const taskService = {
    */
   async verifyTaskAccess(taskId, orgId, currentUser) {
     const normRole = (currentUser.roleName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const isPrivileged = ['superadmin', 'admin', 'orgadmin', 'hr', 'hrmanager'].includes(normRole);
+    const isPrivileged = ['superadmin', 'admin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(normRole);
     const isManager = ['manager', 'teamlead', 'lead', 'supervisor'].includes(normRole);
     if (isPrivileged || isManager) return;
 

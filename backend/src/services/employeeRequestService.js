@@ -9,7 +9,7 @@ const createError = (message, statusCode = 400) => {
   return err;
 };
 
-const HR_ADMIN_ROLES = ['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin'];
+const HR_ADMIN_ROLES = ['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager'];
 
 export const employeeRequestService = {
   /**
@@ -32,7 +32,7 @@ export const employeeRequestService = {
       user.roleId ||
       '';
     const normRole = roleStr.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const isStaffRole = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(normRole);
+    const isStaffRole = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(normRole);
     const hasManagePerm =
       Array.isArray(user.permissions) &&
       (user.permissions.includes('request:manage') || user.permissions.includes('helpdesk:manage'));

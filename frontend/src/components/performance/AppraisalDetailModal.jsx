@@ -134,10 +134,11 @@ export const AppraisalDetailModal = ({
   const isHrOrAdmin =
     hasRole('HR') ||
     hasRole('HRManager') ||
+    hasRole('Manager') ||
     hasRole('Admin') ||
     hasRole('SuperAdmin') ||
     hasRole('OrgAdmin') ||
-    ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'ld hr', 'l&d hr'].some((r) => userRoleStr.includes(r));
+    ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager', 'ld hr', 'l&d hr'].some((r) => userRoleStr.includes(r));
 
   const empName =
     record?.employee?.fullName ||

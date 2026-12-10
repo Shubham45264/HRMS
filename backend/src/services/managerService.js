@@ -16,7 +16,7 @@ export const managerService = {
    */
   isHrOrAdmin(currentUser) {
     const role = (currentUser.roleName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(role);
+    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(role);
   },
 
   /**

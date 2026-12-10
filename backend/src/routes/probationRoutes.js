@@ -14,7 +14,7 @@ router.get('/', authorize(['probation:read', 'employee:read']), probationControl
 router.post('/:employeeId/evaluate', authorize(['probation:write', 'Manager', 'HR', 'Admin']), probationController.evaluate);
 
 // HR final review & decision
-router.post('/:employeeId/review', authorize(['probation:write', 'HR', 'Admin', 'SuperAdmin']), probationController.review);
+router.post('/:employeeId/review', authorize(['probation:write', 'HR', 'Admin', 'SuperAdmin', 'Manager']), probationController.review);
 
 export default router;
 

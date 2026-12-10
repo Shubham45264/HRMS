@@ -23,7 +23,7 @@ export const expenseService = {
     const params = [orgId];
 
     // Scoping: standard employees only see their own claims
-    const isPrivileged = currentUser.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(currentUser.roleName.toLowerCase());
+    const isPrivileged = currentUser.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(currentUser.roleName.toLowerCase());
     const isManager = (currentUser.roleName || '').toLowerCase() === 'manager';
 
     if (!isPrivileged && currentUser.employeeId) {
@@ -153,7 +153,7 @@ export const expenseService = {
 
     const action = payload.action; // APPROVE, REJECT, REWORK, REIMBURSE
     const comments = payload.comments || '';
-    const isHr = currentUser.roleName && ['hr', 'hrmanager', 'admin', 'superadmin', 'orgadmin'].includes(currentUser.roleName.toLowerCase());
+    const isHr = currentUser.roleName && ['hr', 'hrmanager', 'admin', 'superadmin', 'orgadmin', 'manager'].includes(currentUser.roleName.toLowerCase());
 
     let newStatus = claim.status;
     let updateFields = [];

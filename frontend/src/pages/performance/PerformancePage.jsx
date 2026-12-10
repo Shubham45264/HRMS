@@ -51,7 +51,7 @@ export const PerformancePage = () => {
   const userRoleStr = (user?.roleName || user?.role?.name || user?.role || '').toLowerCase().trim();
   const isAdmin = isCeoOrAdmin(user) || ['admin', 'superadmin', 'orgadmin', 'ceo'].some((r) => userRoleStr.includes(r));
   const isLnd = isLdDepartmentUser(user);
-  const isHR = !isAdmin && (['hr', 'hrmanager', 'ld hr', 'l&d hr'].some((r) => userRoleStr.includes(r)) || isLnd);
+  const isHR = !isAdmin && (['hr', 'hrmanager', 'manager', 'ld hr', 'l&d hr'].some((r) => userRoleStr.includes(r)) || isLnd);
   const isManager = !isAdmin && !isHR && (['manager', 'lead', 'supervisor'].some((r) => userRoleStr.includes(r)) || hasRole('Manager'));
   const isEmployeeOnly = !isAdmin && !isHR && !isManager;
 

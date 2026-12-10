@@ -112,11 +112,12 @@ export const EmployeeListPage = () => {
     .filter(Boolean)
     .map((r) => String(r).toLowerCase());
   const isHrOrAdmin =
-    allUserRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].some((adm) => r.includes(adm))) ||
+    allUserRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].some((adm) => r.includes(adm))) ||
     hasPermission('employee:write') ||
-    (hasRole && hasRole(['admin', 'hr', 'superadmin', 'orgadmin'])) ||
+    (hasRole && hasRole(['admin', 'hr', 'superadmin', 'orgadmin', 'manager'])) ||
     (user?.roleName || '').toLowerCase().includes('admin') ||
     (user?.roleName || '').toLowerCase().includes('hr') ||
+    (user?.roleName || '').toLowerCase().includes('manager') ||
     (user?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
 
   const [employees, setEmployees] = useState([]);
@@ -1099,7 +1100,7 @@ export const EmployeeListPage = () => {
       .filter(Boolean)
       .map((r) => String(r).toLowerCase());
     const isHrOrAdmin =
-      allRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].some((adm) => r.includes(adm))) ||
+      allRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].some((adm) => r.includes(adm))) ||
       (user?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
 
     if (isHrOrAdmin) return true;

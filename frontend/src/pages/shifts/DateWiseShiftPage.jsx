@@ -130,6 +130,7 @@ export const DateWiseShiftPage = () => {
   const isHrOrAdmin =
     hasRole('HR') ||
     hasRole('HRManager') ||
+    hasRole('Manager') ||
     hasRole('Admin') ||
     hasRole('SuperAdmin') ||
     hasRole('OrgAdmin');

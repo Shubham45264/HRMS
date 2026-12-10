@@ -61,12 +61,12 @@ export const LeaveManagementPage = () => {
     (user?.designation?.code || user?.designationCode || '').toUpperCase() === 'CEO' ||
     (user?.designation?.title || user?.designationTitle || '').toLowerCase().includes('chief executive');
   const isAdminOrCeo = ['admin', 'superadmin', 'orgadmin'].some((r) => normRole.includes(r)) || isCeo;
-  const isHrOrAdmin = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']) || isAdminOrCeo;
+  const isHrOrAdmin = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']) || isAdminOrCeo;
 
   const canApply = hasPermission('leave:write') || true;
   const canApprove = hasPermission('leave:approve') || hasRole(['Manager', 'HR', 'Admin', 'SuperAdmin', 'HRManager', 'OrgAdmin']);
   const canViewTeam = hasRole(['Manager', 'HR', 'Admin', 'SuperAdmin', 'HRManager', 'OrgAdmin']);
-  const canManageTypes = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
+  const canManageTypes = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']);
   const canEditOrDelete = isHrOrAdmin || canViewTeam;
 
   // Active Tab: 'my' | 'team' | 'balances' | 'holidays' (CEO/Admin defaults to 'team')

@@ -36,7 +36,7 @@ export const helpdeskService = {
       user.roleId ||
       '';
     const normRole = roleStr.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const isStaffRole = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(normRole);
+    const isStaffRole = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(normRole);
     const hasManagePerm =
       Array.isArray(user.permissions) &&
       (user.permissions.includes('helpdesk:manage') || user.permissions.includes('request:manage'));

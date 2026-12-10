@@ -64,14 +64,14 @@ export const roles = [
   {
     id: 'role-manager',
     name: 'Manager',
-    description: 'Department Manager with team visibility and reporting',
+    description: 'Department Manager with HR lifecycle permissions and team management',
     permissions: [
       'dashboard:read',
-      'employee:read',
-      'dept:read',
-      'attendance:read',
-      'attendance:write',
-      'attendance:regularize',
+      'org:read',
+      'employee:read', 'employee:write',
+      'dept:read', 'dept:write',
+      'user:read',
+      'attendance:read', 'attendance:write', 'attendance:regularize',
     ],
   },
   {

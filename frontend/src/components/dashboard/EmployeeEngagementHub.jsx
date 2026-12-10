@@ -41,7 +41,7 @@ export const EmployeeEngagementHub = () => {
   const isEmployeeRole = userRoleStr === 'employee' || userRoleStr === 'staff' || userRoleStr === 'intern';
   const isHrOrAdmin =
     !isEmployeeRole && (
-      allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].some((adm) => r.includes(adm))) ||
+      allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].some((adm) => r.includes(adm))) ||
       (user?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com'
     );
 

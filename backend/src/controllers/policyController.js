@@ -8,7 +8,7 @@ export const policyController = {
    */
   isHrOrAdmin(user) {
     const role = (user?.roleName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(role);
+    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(role);
   },
 
   /**

@@ -17,7 +17,7 @@ export const CreateAppraisalModal = ({ isOpen, onClose, onSuccess }) => {
   const userRoleStr = (user?.roleName || user?.role?.name || user?.role || '').toLowerCase().trim();
   const isAdmin = ['admin', 'superadmin', 'orgadmin'].some((r) => userRoleStr.includes(r));
   const isLnd = isLdDepartmentUser(user);
-  const isHR = !isAdmin && (['hr', 'hrmanager'].some((r) => userRoleStr.includes(r)) || isLnd);
+  const isHR = !isAdmin && (['hr', 'hrmanager', 'manager'].some((r) => userRoleStr.includes(r)) || isLnd);
   const isManagerOnly = !isAdmin && !isHR && (['manager', 'lead', 'supervisor'].some((r) => userRoleStr.includes(r)) || hasRole('Manager'));
 
   const [periods, setPeriods] = useState([]);

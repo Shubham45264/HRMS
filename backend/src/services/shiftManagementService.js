@@ -13,14 +13,14 @@ export const shiftManagementService = {
   isHrOrAdmin(user) {
     if (!user) return false;
     const role = normalizeRole(user?.roleName || user?.role?.name || user?.role || '');
-    if (['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'management', 'ceo', 'director'].includes(role)) {
+    if (['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager', 'management', 'ceo', 'director'].includes(role)) {
       return true;
     }
 
     const allRoles = (Array.isArray(user?.roles) ? user.roles : [user?.roleName || user?.role || ''])
       .filter(Boolean)
       .map(normalizeRole);
-    if (allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'ceo', 'director'].some((adm) => r.includes(adm)))) {
+    if (allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager', 'ceo', 'director'].some((adm) => r.includes(adm)))) {
       return true;
     }
 

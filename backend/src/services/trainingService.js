@@ -477,7 +477,7 @@ export const trainingService = {
 
     // Authorize: employee themselves or HR/Admin
     const isOwner = currentUser.employeeId && enr.employee_id === currentUser.employeeId;
-    const isPrivileged = currentUser.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(currentUser.roleName.toLowerCase());
+    const isPrivileged = currentUser.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(currentUser.roleName.toLowerCase());
     if (!isOwner && !isPrivileged) {
       const err = new Error('Access denied: You cannot update another employee enrollment.');
       err.statusCode = 403;

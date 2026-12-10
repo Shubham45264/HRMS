@@ -22,23 +22,23 @@ router.use('/holidays', holidayRoutes);
 router.get('/types', authorize('leave:read'), leaveController.getLeaveTypes);
 router.post(
   '/types',
-  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']),
+  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']),
   leaveController.createLeaveType
 );
 router.get('/balances', authorize('leave:read'), leaveController.getMyBalances);
 router.get(
   '/all-balances',
-  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']),
+  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']),
   leaveController.getAllEmployeeBalances
 );
 router.get(
   '/employee/:employeeId/balances',
-  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']),
+  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']),
   leaveController.getEmployeeBalances
 );
 router.put(
   '/employee/:employeeId/balances',
-  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']),
+  requireRoles(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']),
   leaveController.updateEmployeeBalances
 );
 router.post('/calculate', authorize('leave:read'), leaveController.calculateDuration);
@@ -67,7 +67,7 @@ router.get(
 // 4. Organization leaves (HR / Admin scope)
 router.get(
   '/organization',
-  requireRoles(['HR', 'Admin', 'SuperAdmin', 'HRManager', 'OrgAdmin']),
+  requireRoles(['HR', 'Admin', 'SuperAdmin', 'HRManager', 'OrgAdmin', 'Manager']),
   leaveController.getOrgLeaves
 );
 

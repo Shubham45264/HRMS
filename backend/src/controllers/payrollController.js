@@ -25,7 +25,7 @@ export const payrollController = {
   isHr(user) {
     if (!user) return false;
     const norm = this.normalizeRole(user.roleName);
-    return norm === 'hr' || norm === 'hrmanager';
+    return norm === 'hr' || norm === 'hrmanager' || norm === 'manager';
   },
 
   /**

@@ -9,8 +9,8 @@ export const hrOperationsService = {
    */
   assertHrAdmin(currentUser) {
     const role = (currentUser.roleName || '').toLowerCase();
-    if (!['admin', 'superadmin', 'hr', 'hrmanager'].includes(role)) {
-      const err = new Error('Forbidden: Only HR Personnel or System Administrators can access HR Operations.');
+    if (!['admin', 'superadmin', 'hr', 'hrmanager', 'manager'].includes(role)) {
+      const err = new Error('Forbidden: Only HR Personnel, Managers, or System Administrators can access HR Operations.');
       err.statusCode = 403;
       throw err;
     }

@@ -14,7 +14,7 @@ import { ConfirmDialog } from '../../components/common/ConfirmDialog.jsx';
 
 export const DepartmentsPage = () => {
   const { hasPermission, hasRole } = useAuth();
-  const canManage = hasPermission(['dept:write', 'employee:write']) || hasRole(['Admin', 'SuperAdmin', 'OrgAdmin', 'HRManager', 'HR']);
+  const canManage = hasPermission(['dept:write', 'employee:write']) || hasRole(['Admin', 'SuperAdmin', 'OrgAdmin', 'HRManager', 'HR', 'Manager']);
 
   const [metadata, setMetadata] = useState({ departments: [], designations: [], organizations: [] });
   const [loading, setLoading] = useState(true);

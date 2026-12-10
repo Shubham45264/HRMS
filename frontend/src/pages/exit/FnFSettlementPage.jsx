@@ -44,7 +44,7 @@ export const FnFSettlementPage = () => {
   const isHrOrAdmin =
     hasPermission('exit:admin') ||
     hasPermission('fnf:manage') ||
-    hasRole(['Admin', 'SuperAdmin', 'HR']);
+    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'Manager']);
 
   // HR Master-Detail states
   const [exitsList, setExitsList] = useState([]);

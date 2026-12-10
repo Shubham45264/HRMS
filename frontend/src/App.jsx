@@ -352,7 +352,7 @@ export const App = () => {
               <Route
                 path="hr-operations"
                 element={
-                  <PermissionRoute roles={['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']}>
+                  <PermissionRoute roles={['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']}>
                     <HROperationsPage />
                   </PermissionRoute>
                 }
@@ -463,7 +463,7 @@ export const App = () => {
               <Route
                 path="engagement"
                 element={
-                  <PermissionRoute roles={['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']}>
+                  <PermissionRoute roles={['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']}>
                     <EngagementPage />
                   </PermissionRoute>
                 }

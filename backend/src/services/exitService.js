@@ -14,7 +14,7 @@ export const exitService = {
    */
   isHrOrAdmin(currentUser) {
     const role = (currentUser.roleName || '').toLowerCase();
-    return ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(role);
+    return ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(role);
   },
 
   /**

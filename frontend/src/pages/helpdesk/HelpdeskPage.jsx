@@ -61,7 +61,7 @@ export const HelpdeskPage = () => {
 
   const canManageHelpdesk =
     hasPermission('helpdesk:manage') ||
-    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
+    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']);
 
   const isAuthorized =
     isAuthenticated &&

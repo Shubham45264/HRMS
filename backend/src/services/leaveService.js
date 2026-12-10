@@ -620,7 +620,7 @@ export const leaveService = {
     const isAdmin =
       normRoles.some((r) => ['admin', 'superadmin', 'orgadmin'].includes(r)) ||
       (user.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
-    const isHr = normRoles.some((r) => ['hr', 'hrmanager'].includes(r));
+    const isHr = normRoles.some((r) => ['hr', 'hrmanager', 'manager'].includes(r));
     const isManager = normRoles.some((r) => ['manager', 'lead', 'teamlead', 'supervisor'].includes(r));
     const isHrAdmin = isAdmin || isHr;
 
@@ -1124,8 +1124,8 @@ export const leaveService = {
       throw error;
     }
 
-    // HR & Admin have full organization visibility
-    if (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager') {
+    // HR, Admin, and Manager have full organization visibility
+    if (normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager' || normRole === 'manager') {
       return record;
     }
 
@@ -1173,7 +1173,7 @@ export const leaveService = {
 
     // Permission check: only record owner (or HR/Admin) can cancel
     const isOwner = requesterEmp && record.employeeId === requesterEmp.id;
-    const isHrOrAdmin = normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager';
+    const isHrOrAdmin = normRole === 'admin' || normRole === 'superadmin' || normRole === 'hr' || normRole === 'hrmanager' || normRole === 'manager';
 
     if (!isOwner && !isHrOrAdmin) {
       const error = new Error('Access denied: You can only cancel your own leave requests.');
@@ -1282,7 +1282,7 @@ export const leaveService = {
    */
   async getOrgLeaves(user, query = {}) {
     const normRole = normalizeRole(user.roleName);
-    if (normRole !== 'admin' && normRole !== 'superadmin' && normRole !== 'hr' && normRole !== 'hrmanager') {
+    if (normRole !== 'admin' && normRole !== 'superadmin' && normRole !== 'hr' && normRole !== 'hrmanager' && normRole !== 'manager') {
       const error = new Error('Access denied: Requires HR or Admin authorization.');
       error.statusCode = 403;
       throw error;
@@ -1759,7 +1759,7 @@ export const leaveService = {
     const isAdmin =
       ['admin', 'superadmin', 'orgadmin'].includes(normRole) ||
       (user.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
-    const isHr = ['hr', 'hrmanager'].includes(normRole);
+    const isHr = ['hr', 'hrmanager', 'manager'].includes(normRole);
     const isManager = ['manager', 'lead', 'teamlead', 'supervisor'].includes(normRole);
 
     if (!isAdmin && !isHr && !isManager) {
@@ -2019,7 +2019,7 @@ export const leaveService = {
     const isAdmin =
       ['admin', 'superadmin', 'orgadmin'].includes(normRole) ||
       (user.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
-    const isHr = ['hr', 'hrmanager'].includes(normRole);
+    const isHr = ['hr', 'hrmanager', 'manager'].includes(normRole);
     const isManager = ['manager', 'lead', 'teamlead', 'supervisor'].includes(normRole);
 
     if (!isAdmin && !isHr && !isManager) {

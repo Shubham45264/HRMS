@@ -749,7 +749,7 @@ export const employeeService = {
       .filter(Boolean)
       .map((r) => String(r).toLowerCase().replace(/[^a-z0-9]/g, ''));
     const isHrOrAdmin =
-      allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(r)) ||
+      allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(r)) ||
       (currentUser?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
 
     if (!isHrOrAdmin) {

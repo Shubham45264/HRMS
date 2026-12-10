@@ -71,7 +71,7 @@ export const DashboardPage = () => {
   }
 
   const userRoleStr = (user?.roleName || user?.role?.name || user?.role || '').toLowerCase().trim();
-  const isEmployee = !['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(userRoleStr);
+  const isEmployee = !['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(userRoleStr);
 
   const adminStatCards = [
     {

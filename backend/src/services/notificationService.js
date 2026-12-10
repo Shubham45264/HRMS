@@ -135,7 +135,7 @@ export const notificationService = {
           u.roleId ||
           '';
         const normRole = roleStr.toLowerCase().replace(/[^a-z0-9]/g, '');
-        const isStaffRole = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(normRole);
+        const isStaffRole = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(normRole);
         const hasManagePerm =
           Array.isArray(u.permissions) &&
           (u.permissions.includes('helpdesk:manage') || u.permissions.includes('request:manage'));

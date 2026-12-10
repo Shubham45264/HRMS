@@ -149,7 +149,7 @@ export const ApplyLeaveModal = ({
   const { user, hasRole } = useAuth();
   const normRole = (user?.roleName || user?.role?.name || user?.role || '').toLowerCase();
   const isAdminOrCeo = ['admin', 'superadmin', 'orgadmin'].some(r => normRole.includes(r)) || user?.email === 'sheetalbedi@tasknera.com';
-  const isHr = ['hr', 'hrmanager'].some(r => normRole.includes(r)) || hasRole(['HR', 'HRManager']);
+  const isHr = ['hr', 'hrmanager', 'manager'].some(r => normRole.includes(r)) || hasRole(['HR', 'HRManager', 'Manager']);
   const isHrOrAdmin = isHr || isAdminOrCeo || hasRole(['Admin', 'SuperAdmin', 'OrgAdmin']);
   const isManager = ['manager', 'lead', 'teamlead', 'supervisor'].some(r => normRole.includes(r)) || hasRole(['Manager', 'Lead', 'TeamLead', 'Supervisor']);
   const canApplyForTeam = isHrOrAdmin || isManager;

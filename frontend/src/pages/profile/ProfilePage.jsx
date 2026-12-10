@@ -56,7 +56,7 @@ export const ProfilePage = () => {
     .filter(Boolean)
     .map((r) => String(r).toLowerCase());
   const isAdmin =
-    allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].some((adm) => r.includes(adm))) ||
+    allRoles.some((r) => ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].some((adm) => r.includes(adm))) ||
     (user?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
 
   // Admin has full authority to edit their own details as well as any employee's details & profile picture

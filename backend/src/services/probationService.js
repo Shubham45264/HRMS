@@ -113,7 +113,7 @@ export const probationService = {
 
     // Check manager authority: must be the employee's designated manager or HR/Admin
     const isManager = managerUser.employeeId && emp.manager_id === managerUser.employeeId;
-    const isPrivileged = managerUser.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(managerUser.roleName.toLowerCase());
+    const isPrivileged = managerUser.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(managerUser.roleName.toLowerCase());
     if (!isManager && !isPrivileged) {
       const err = new Error('Access denied: You are not authorized to evaluate this employee.');
       err.statusCode = 403;

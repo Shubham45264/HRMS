@@ -15,8 +15,8 @@ export const probationController = {
         search: req.query.search,
       };
 
-      // If user is a Manager without Admin/HR role, restrict to their team
-      const isPrivileged = req.user.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(req.user.roleName.toLowerCase());
+      // If user is not Admin/HR/Manager, restrict to their team
+      const isPrivileged = req.user.roleName && ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(req.user.roleName.toLowerCase());
       if (!isPrivileged && req.user.employeeId) {
         filters.managerId = req.user.employeeId;
       }

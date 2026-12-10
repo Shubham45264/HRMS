@@ -11,7 +11,7 @@ export const exitChecklistService = {
    */
   isHrOrAdmin(currentUser) {
     const role = (currentUser.roleName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    return ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(role);
+    return ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(role);
   },
 
   /**

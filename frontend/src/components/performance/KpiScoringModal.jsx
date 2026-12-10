@@ -46,7 +46,7 @@ export const KpiScoringModal = ({
 
   const userRoleStr = (user?.roleName || user?.role?.name || user?.role || '').toLowerCase().trim();
   const isAdmin = isCeoOrAdmin(user) || ['admin', 'superadmin', 'orgadmin', 'ceo'].some((r) => userRoleStr.includes(r));
-  const isHR = !isAdmin && ['hr', 'hrmanager', 'ld hr', 'l&d hr'].some((r) => userRoleStr.includes(r));
+  const isHR = !isAdmin && ['hr', 'hrmanager', 'manager', 'ld hr', 'l&d hr'].some((r) => userRoleStr.includes(r));
   const isManagerOnly = !isAdmin && !isHR && (['manager', 'lead', 'supervisor'].some((r) => userRoleStr.includes(r)) || hasRole('Manager'));
 
   // Employees & Periods list

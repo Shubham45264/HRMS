@@ -17,7 +17,7 @@ export const teamService = {
    */
   isHrOrAdmin(currentUser) {
     const role = normalizeRole(currentUser.roleName);
-    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(role);
+    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(role);
   },
 
   /**

@@ -32,7 +32,7 @@ export const employeeController = {
         .filter(Boolean)
         .map((r) => String(r).toLowerCase());
       const isHrOrAdmin =
-        allRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].some((adm) => r.includes(adm))) ||
+        allRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].some((adm) => r.includes(adm))) ||
         (req.user?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
 
       // Redact sensitive compensation/bank details for employees/managers viewing other staff
@@ -87,7 +87,7 @@ export const employeeController = {
         .filter(Boolean)
         .map((r) => String(r).toLowerCase());
       const isHrOrAdmin =
-        allRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].some((adm) => r.includes(adm))) ||
+        allRoles.some((r) => ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].some((adm) => r.includes(adm))) ||
         (req.user?.email || '').toLowerCase() === 'sheetalbedi@tasknera.com';
       const isSelf =
         (req.user?.employeeId && employee.id === req.user.employeeId) ||
@@ -422,7 +422,7 @@ export const employeeController = {
       const { id } = req.params;
       const caller = req.user;
       const role = (caller?.roleName || '').toLowerCase();
-      const isHrAdmin = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].some(r => role.includes(r));
+      const isHrAdmin = ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].some(r => role.includes(r));
 
       const empQuery = await pool.query(
         `SELECT e.*, 

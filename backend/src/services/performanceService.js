@@ -14,7 +14,7 @@ export const performanceService = {
     const role = (currentUser.roleName || '').toLowerCase();
     const hasManage = Array.isArray(currentUser.permissions) && currentUser.permissions.includes('performance:manage');
     return (
-      ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'ld hr', 'l&d hr', 'ceo'].includes(role) ||
+      ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager', 'ld hr', 'l&d hr', 'ceo'].includes(role) ||
       hasManage ||
       isCeoOrAdmin(currentUser) ||
       isLdDepartmentUser(currentUser)

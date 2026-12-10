@@ -1227,7 +1227,7 @@ export const getAssignments = async (req, res, next) => {
     const { employeeId, startDate, endDate, month, year, deptId } = req.query;
 
     const userRoleStr = (req.user?.roleName || req.user?.role?.name || req.user?.role || '').toLowerCase();
-    const isAdminOrHR = userRoleStr.includes('admin') || userRoleStr.includes('hr');
+    const isAdminOrHR = userRoleStr.includes('admin') || userRoleStr.includes('hr') || userRoleStr.includes('manager');
     const isManager = userRoleStr.includes('manager');
     const userEmpId = req.user?.employeeId || req.user?.employee?.id;
 

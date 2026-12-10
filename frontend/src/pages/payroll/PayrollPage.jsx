@@ -52,7 +52,7 @@ export const PayrollPage = () => {
     user?.email === 'sheetal@tasknera.com' ||
     (user?.designationTitle || user?.designation?.title || '').toLowerCase().includes('ceo');
   const isCeoOrAdmin = ['admin', 'superadmin', 'orgadmin'].some((r) => normRole.includes(r)) || isCeo;
-  const isHr = ['hr', 'hrmanager'].some((r) => normRole.includes(r));
+  const isHr = ['hr', 'hrmanager', 'manager'].some((r) => normRole.includes(r));
   const canAccessOrgPayroll = isCeoOrAdmin || isHr;
 
   // Selected employee for structure view

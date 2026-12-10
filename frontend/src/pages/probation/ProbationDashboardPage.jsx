@@ -46,7 +46,7 @@ export const ProbationDashboardPage = () => {
     extensionMonths: 0,
   });
 
-  const isHrOrAdmin = hasRole(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']);
+  const isHrOrAdmin = hasRole(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']);
   const isManagerOrAdmin = hasRole(['Manager', 'HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']);
 
   const fetchProbations = useCallback(async () => {

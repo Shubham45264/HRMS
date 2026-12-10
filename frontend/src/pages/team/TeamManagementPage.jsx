@@ -39,7 +39,7 @@ export const TeamManagementPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isAuthorized = hasRole(['Manager', 'HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']);
-  const isHrOrAdmin = hasRole(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']);
+  const isHrOrAdmin = hasRole(['HR', 'HRManager', 'Manager', 'Admin', 'SuperAdmin', 'OrgAdmin']);
 
   const initialTab = searchParams.get('tab') === 'documents' ? 'documents' : 'members';
   const [activeTab, setActiveTab] = useState(initialTab); // 'members' | 'documents'

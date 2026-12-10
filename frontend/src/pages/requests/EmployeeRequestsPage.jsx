@@ -61,7 +61,7 @@ export const EmployeeRequestsPage = ({ isEmbedded = false, initialRequestId = nu
 
   const canManageRequests =
     hasPermission('request:manage') ||
-    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
+    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']);
 
   const isAuthorized =
     isAuthenticated &&

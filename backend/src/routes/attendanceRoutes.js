@@ -88,7 +88,7 @@ router.get(
 // 3c. Shift grace auto-logout sweep API
 router.post(
   '/cron/auto-logout',
-  requireRoles(['Admin', 'SuperAdmin', 'OrgAdmin', 'HR', 'HRManager']),
+  requireRoles(['Admin', 'SuperAdmin', 'OrgAdmin', 'HR', 'HRManager', 'Manager']),
   overtimeController.triggerAutoLogoutSweep
 );
 

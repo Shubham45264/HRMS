@@ -61,7 +61,7 @@ export const documentController = {
       // Check authorization: owner, privileged role, manager, or permission holder
       const userRole = (req.user.roleName || '').toLowerCase();
       const isPrivileged =
-        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(userRole) ||
+        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(userRole) ||
         (Array.isArray(req.user.permissions) &&
           (req.user.permissions.includes('*') ||
             req.user.permissions.includes('document:read') ||
@@ -249,7 +249,7 @@ export const documentController = {
       const userRole = (req.user?.roleName || '').toLowerCase();
       const userPermissions = Array.isArray(req.user?.permissions) ? req.user.permissions : [];
       const isPrivileged =
-        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(userRole) ||
+        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(userRole) ||
         userPermissions.includes('*') ||
         userPermissions.includes('document:read') ||
         userPermissions.includes('document:manage');
@@ -437,7 +437,7 @@ export const documentController = {
       const userRole = (req.user?.roleName || '').toLowerCase();
       const userPermissions = Array.isArray(req.user?.permissions) ? req.user.permissions : [];
       const isHrOrAdmin =
-        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(userRole) ||
+        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(userRole) ||
         userPermissions.includes('*') ||
         userPermissions.includes('document:read') ||
         userPermissions.includes('document:manage');
@@ -470,7 +470,7 @@ export const documentController = {
       const userRole = (req.user?.roleName || '').toLowerCase();
       const userPermissions = Array.isArray(req.user?.permissions) ? req.user.permissions : [];
       const isHrOrAdmin =
-        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(userRole) ||
+        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(userRole) ||
         userPermissions.includes('*') ||
         userPermissions.includes('document:read') ||
         userPermissions.includes('document:manage');
@@ -574,7 +574,7 @@ export const documentController = {
       const userRole = (req.user?.roleName || '').toLowerCase();
       const userPermissions = Array.isArray(req.user?.permissions) ? req.user.permissions : [];
       const isPrivileged =
-        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager'].includes(userRole) ||
+        ['admin', 'superadmin', 'orgadmin', 'hr', 'hrmanager', 'manager'].includes(userRole) ||
         userPermissions.includes('*') ||
         userPermissions.includes('document:write') ||
         userPermissions.includes('document:manage');

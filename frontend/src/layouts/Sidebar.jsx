@@ -163,13 +163,13 @@ export const Sidebar = ({ isOpen, onClose }) => {
       id: 'settings',
       title: 'Settings',
       icon: SettingsIcon,
-      roles: ['Admin', 'SuperAdmin', 'OrgAdmin', 'HR', 'HRManager'],
+      roles: ['Admin', 'SuperAdmin', 'OrgAdmin', 'HR', 'HRManager', 'Manager'],
       items: [
         {
           name: 'Departments',
           path: '/departments',
           icon: Building2,
-          roles: ['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin'],
+          roles: ['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager'],
         },
         {
           name: 'Admin Settings',

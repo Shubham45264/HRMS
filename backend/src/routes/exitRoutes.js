@@ -42,7 +42,7 @@ router.get(
 // HR & Admin: Initiate exit process & automatically generate 5 checklist items
 router.post(
   ['/checklists', '/checklist'],
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateInitiateExitChecklist),
   exitChecklistController.initiateExit
@@ -51,7 +51,7 @@ router.post(
 // HR & Admin: List all organization exit checklists
 router.get(
   ['/checklists', '/checklists/all'],
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin', 'exit:read']),
   exitChecklistController.getAllChecklists
 );
@@ -66,7 +66,7 @@ router.get(
 // HR & Admin: Update checklist item status (Pending <-> Completed)
 router.patch(
   '/checklists/:id/items/:itemId',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateUpdateItemStatus),
   exitChecklistController.updateItemStatus
@@ -75,7 +75,7 @@ router.patch(
 // HR & Admin: Mark entire exit process as completed (all 5 items must be Completed!)
 router.post(
   '/checklists/:id/complete',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   exitChecklistController.completeExit
 );
@@ -83,7 +83,7 @@ router.post(
 // HR & Admin: Update checklist details (resignation date, last working day, notes)
 router.patch(
   '/checklists/:id',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   exitChecklistController.updateChecklist
 );
@@ -91,7 +91,7 @@ router.patch(
 // HR & Admin: Delete / cancel exit checklist
 router.delete(
   '/checklists/:id',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   exitChecklistController.deleteChecklist
 );
@@ -141,14 +141,14 @@ router.post(
 // =========================================================================
 router.get(
   '/admin/stats',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin', 'exit:read']),
   exitController.getAdminStats
 );
 
 router.get(
   ['/requests', '/all'],
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin', 'exit:read']),
   exitController.getAllExits
 );
@@ -161,25 +161,25 @@ router.get(
 
 router.patch(
   ['/requests/:id', '/:id', '/request/:id'],
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   exitController.updateExitRequest
 );
 
 router.put(
   ['/requests/:id', '/:id', '/request/:id'],
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   exitController.updateExitRequest
 );
 
 router.post(
   ['/requests/:id', '/requests/:id/update', '/:id/update', '/:id'],
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   exitController.updateExitRequest
 );
 
 router.post(
   '/requests/:id/hr-approve',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateHrApproval),
   exitController.hrApprove
@@ -187,7 +187,7 @@ router.post(
 
 router.post(
   '/requests/:id/hr-reject',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateHrReject),
   exitController.hrReject
@@ -195,7 +195,7 @@ router.post(
 
 router.post(
   '/requests/:id/clear-notice-period',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateClearNoticePeriod),
   exitController.clearNoticePeriod
@@ -203,7 +203,7 @@ router.post(
 
 router.post(
   '/terminate',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateTermination),
   exitController.terminateEmployee
@@ -220,7 +220,7 @@ router.get(
 
 router.post(
   '/requests/:id/clearances',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateCustomClearanceTask),
   exitController.createClearanceTask
@@ -244,7 +244,7 @@ router.get(
 
 router.patch(
   '/requests/:id/offboarding',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['exit:admin']),
   validate(validateOffboardingUpdate),
   exitController.updateOffboarding
@@ -255,7 +255,7 @@ router.patch(
 // =========================================================================
 router.post(
   '/requests/:id/access-removal',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['deprovision:manage', 'exit:admin']),
   validate(validateAccessRemoval),
   exitController.removeAccess
@@ -284,7 +284,7 @@ router.post(
 
 router.post(
   '/requests/:id/fnf/disburse',
-  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']),
+  requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']),
   authorize(['fnf:manage']),
   exitController.disburseFnf
 );

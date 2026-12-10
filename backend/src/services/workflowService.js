@@ -15,7 +15,7 @@ export const workflowService = {
    */
   isHrOrAdmin(currentUser) {
     const role = (currentUser.roleName || '').toLowerCase();
-    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin'].includes(role);
+    return ['admin', 'superadmin', 'hr', 'hrmanager', 'orgadmin', 'manager'].includes(role);
   },
 
   /**

@@ -40,7 +40,7 @@ export const PoliciesPage = () => {
   const { hasRole } = useAuth();
   const toast = useToast();
 
-  const canManagePolicies = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
+  const canManagePolicies = hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']);
 
   const [policies, setPolicies] = useState([]);
   const [loading, setLoading] = useState(true);

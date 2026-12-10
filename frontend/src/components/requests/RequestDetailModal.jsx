@@ -96,7 +96,7 @@ export const RequestDetailModal = ({
 
   const canManage =
     hasPermission('request:manage') ||
-    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
+    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']);
 
   const [request, setRequest] = useState(null);
   const [loading, setLoading] = useState(true);

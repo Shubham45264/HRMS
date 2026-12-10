@@ -7,7 +7,7 @@ const router = Router();
 
 // All HR Operations routes require authentication and HR/Admin roles
 router.use(authenticate);
-router.use(requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin']));
+router.use(requireRoles(['HR', 'HRManager', 'Admin', 'SuperAdmin', 'OrgAdmin', 'Manager']));
 
 // Consolidated workforce & operations overview
 router.get('/overview', hrOperationsController.getOverview);

@@ -113,7 +113,7 @@ export const TicketDetailModal = ({
 
   const canManage =
     hasPermission('helpdesk:manage') ||
-    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin']);
+    hasRole(['Admin', 'SuperAdmin', 'HR', 'HRManager', 'OrgAdmin', 'Manager']);
 
   const [ticket, setTicket] = useState(null);
   const [loading, setLoading] = useState(true);

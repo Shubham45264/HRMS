@@ -42,7 +42,7 @@ export const ApprovalsPage = () => {
     actionType: 'APPROVE',
   });
 
-  const isHrOrAdmin = hasRole('HR') || hasRole('HRManager') || hasRole('Admin') || hasRole('SuperAdmin') || hasRole('OrgAdmin');
+  const isHrOrAdmin = hasRole('HR') || hasRole('HRManager') || hasRole('Admin') || hasRole('SuperAdmin') || hasRole('OrgAdmin') || hasRole('Manager');
   const isManager = hasRole('Manager') || hasRole('TeamLead') || hasRole('Lead') || hasRole('Supervisor');
   const canApprove = isHrOrAdmin || isManager;
 
