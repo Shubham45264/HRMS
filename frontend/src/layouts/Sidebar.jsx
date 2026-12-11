@@ -23,6 +23,7 @@ import {
   BookOpen,
   ChevronDown,
   Briefcase,
+  FileText,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { TaskNeraLogo } from '../components/common/TaskNeraLogo.jsx';
@@ -173,7 +174,23 @@ export const Sidebar = ({ isOpen, onClose }) => {
       ],
     },
 
-    // 7. Settings
+    // 7. Offer-letter (External redirect, visible to Admin, HR, and Manager only)
+    {
+      id: 'offer-letter-generator',
+      title: 'Offer-letter',
+      icon: FileText,
+      roles: ['Admin', 'SuperAdmin', 'OrgAdmin', 'HR', 'HRManager', 'Manager'],
+      items: [
+        {
+          name: 'Offer-letter',
+          externalUrl: 'https://offer-letter-generator-seven.vercel.app',
+          icon: FileText,
+          roles: ['Admin', 'SuperAdmin', 'OrgAdmin', 'HR', 'HRManager', 'Manager'],
+        },
+      ],
+    },
+
+    // 8. Settings
     {
       id: 'settings',
       title: 'Settings',
