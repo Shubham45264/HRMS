@@ -22,6 +22,7 @@ import {
   Clock,
   BookOpen,
   ChevronDown,
+  Briefcase,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { TaskNeraLogo } from '../components/common/TaskNeraLogo.jsx';
@@ -158,7 +159,21 @@ export const Sidebar = ({ isOpen, onClose }) => {
       ],
     },
 
-    // 6. Settings
+    // 6. ATS (External redirect)
+    {
+      id: 'ats-portal',
+      title: 'ATS',
+      icon: Briefcase,
+      items: [
+        {
+          name: 'ATS',
+          externalUrl: 'https://ats-copy.vercel.app/',
+          icon: Briefcase,
+        },
+      ],
+    },
+
+    // 7. Settings
     {
       id: 'settings',
       title: 'Settings',
@@ -218,7 +233,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
     const currentPath = location.pathname;
     visibleGroups.forEach((group) => {
       const isInside = group.items.some(
-        (item) => currentPath === item.path || currentPath.startsWith(`${item.path}/`)
+        (item) => item.path && (currentPath === item.path || currentPath.startsWith(`${item.path}/`))
       );
       if (isInside) {
         setOpenGroups((prev) => ({ ...prev, [group.id]: true }));
@@ -305,12 +320,28 @@ export const Sidebar = ({ isOpen, onClose }) => {
             const GroupIcon = group.icon;
             const isExpanded = !!openGroups[group.id];
             const isGroupActive = group.items.some(
-              (item) => location.pathname === item.path || location.pathname.startsWith(`${item.path}/`)
+              (item) => item.path && (location.pathname === item.path || location.pathname.startsWith(`${item.path}/`))
             );
 
             // If a section only has 1 consolidated module, render it directly as a clean single button without an accordion dropdown
             if (group.items.length === 1) {
               const singleItem = group.items[0];
+              if (singleItem.externalUrl) {
+                return (
+                  <div key={group.id} className="space-y-0.5">
+                    <a
+                      href={singleItem.externalUrl}
+                      onClick={() => onClose && onClose()}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all duration-150 select-none text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <GroupIcon className="w-4 h-4 shrink-0 transition-colors text-slate-400" />
+                        <span className="truncate">{group.title}</span>
+                      </div>
+                    </a>
+                  </div>
+                );
+              }
               const isSingleActive =
                 location.pathname === singleItem.path ||
                 location.pathname.startsWith(`${singleItem.path}/`) ||
